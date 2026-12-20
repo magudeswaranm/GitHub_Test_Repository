@@ -1,0 +1,9 @@
+createOrReplace
+
+	role 'OLS TMDL Table'
+		modelPermission: read	
+		tablePermission Customer_Data
+			 metadataPermission:none
+
+		annotation PBI_Id = f8f15565bfbd4d64a900299da9fdf169
+

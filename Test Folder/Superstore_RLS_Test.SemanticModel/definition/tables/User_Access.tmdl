@@ -1,0 +1,49 @@
+table User_Access
+	lineageTag: d590fbc8-b94e-4d10-a7dd-a161c5900fee
+
+	column City_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 304308e1-49ef-46c1-846c-5457510af138
+		summarizeBy: none
+		sourceColumn: City_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: b3d869f5-2ce6-426d-890e-23904680c295
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: c263f129-fd73-4d62-a96c-642f5bbab0ec
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column User_Name
+		dataType: string
+		lineageTag: d9518369-d84a-4645-94eb-530f54f4c9cf
+		summarizeBy: none
+		sourceColumn: User_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition User_Access = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\Magudeswaran M\Downloads\Region_Data.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"City_ID", Int64.Type}, {"Region", type text}, {"City", type text}, {"User_Name", type text}}, "en-US"),
+				  #"Removed duplicates" = Table.Distinct(#"Changed column type", {"City"})
+				in
+				  #"Removed duplicates"
+
+	annotation PBI_ResultType = Table
+

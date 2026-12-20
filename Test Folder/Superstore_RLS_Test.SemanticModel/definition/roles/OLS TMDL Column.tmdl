@@ -1,0 +1,9 @@
+role 'OLS TMDL Column'
+	modelPermission: read
+
+	tablePermission Orders
+
+		columnPermission Sales = none
+
+	annotation PBI_Id = 71542427769242c0814a4167bdc195ab
+
