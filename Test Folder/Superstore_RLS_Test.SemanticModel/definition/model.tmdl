@@ -13,7 +13,7 @@ annotation PBI_QueryOrder = ["Orders","User_Access","Customer_Data"]
 
 annotation __TEdtr = 1
 
-annotation PBI_ProTooling = ["TMDLView_Desktop","DevMode"]
+annotation PBI_ProTooling = ["TMDLView_Desktop"]
 
 ref table CalendarTb
 ref table Orders
