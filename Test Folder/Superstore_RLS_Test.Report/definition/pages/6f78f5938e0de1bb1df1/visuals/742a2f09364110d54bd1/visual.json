@@ -1,0 +1,124 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "742a2f09364110d54bd1",
+  "position": {
+    "x": 160,
+    "y": 96,
+    "z": 0,
+    "height": 800,
+    "width": 1040,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Customer_Data"
+                    }
+                  },
+                  "Property": "Customer Name"
+                }
+              },
+              "queryRef": "Customer_Data.Customer Name",
+              "nativeQueryRef": "Customer Name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Customer_Data"
+                    }
+                  },
+                  "Property": "Customer Email ID"
+                }
+              },
+              "queryRef": "Customer_Data.Customer Email ID",
+              "nativeQueryRef": "Customer Email ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Customer_Data"
+                    }
+                  },
+                  "Property": "Customer Credit Card"
+                }
+              },
+              "queryRef": "Customer_Data.Customer Credit Card",
+              "nativeQueryRef": "Customer Credit Card"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "282.6200296438751D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Customer_Data.Customer Name"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "371.21501488397433D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Customer_Data.Customer Email ID"
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

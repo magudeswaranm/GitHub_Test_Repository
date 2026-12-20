@@ -1,0 +1,30 @@
+model Model
+	culture: en-IN
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Orders","User_Access","Customer_Data"]
+
+annotation __TEdtr = 1
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DevMode"]
+
+ref table CalendarTb
+ref table Orders
+ref table DateTableTemplate_a579e665-5523-4d24-83eb-0d5319afc19e
+ref table LocalDateTable_3807ce05-ce7d-4e1f-974b-777ced0a87ff
+ref table LocalDateTable_0b9fb51d-53dc-417b-bdb2-44a3b8acc6ab
+ref table User_Access
+ref table Customer_Data
+
+ref role 'OLS TMDL Column'
+ref role 'OLS TMDL Table'
+
+ref cultureInfo en-IN
+

@@ -1,0 +1,18 @@
+relationship c50f7512-9d53-49af-a4fd-0c90e0c1036f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.'Ship Date'
+	toColumn: LocalDateTable_3807ce05-ce7d-4e1f-974b-777ced0a87ff.Date
+
+relationship 507dbc1d-6232-43e8-b779-7220135d0aea
+	joinOnDateBehavior: datePartOnly
+	fromColumn: CalendarTb.Date
+	toColumn: LocalDateTable_0b9fb51d-53dc-417b-bdb2-44a3b8acc6ab.Date
+
+relationship 4b21c1d7-d762-60ec-d546-4c9f6dfc78f6
+	fromColumn: Orders.'Order Date'
+	toColumn: CalendarTb.Date
+
+relationship 8dfdff40-388d-4bed-e1e8-0ea1449d12f4
+	fromColumn: Orders.City
+	toColumn: User_Access.City
+

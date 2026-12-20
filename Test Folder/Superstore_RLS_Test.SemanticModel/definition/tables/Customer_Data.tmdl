@@ -1,0 +1,38 @@
+table Customer_Data
+	lineageTag: c96ab009-bb50-428a-af77-3853950ca6ea
+
+	column 'Customer Name'
+		dataType: string
+		lineageTag: c312d24b-973e-4ebf-aa4f-a1d330c40106
+		summarizeBy: none
+		sourceColumn: Customer Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Email ID'
+		dataType: string
+		lineageTag: dac44b6e-0443-4aae-97ff-b892a58b4b18
+		summarizeBy: none
+		sourceColumn: Customer Email ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Credit Card'
+		dataType: string
+		lineageTag: 101f7bdb-48c6-4bf7-b542-98fb16560e7e
+		summarizeBy: none
+		sourceColumn: Customer Credit Card
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Customer_Data = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\Magudeswaran M\Downloads\Customer_Data.csv"), [Delimiter = ",", Columns = 3, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+				in
+				  #"Promoted headers"
+
+	annotation PBI_ResultType = Table
+

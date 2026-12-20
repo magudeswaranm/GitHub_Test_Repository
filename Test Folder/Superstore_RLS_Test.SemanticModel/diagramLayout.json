@@ -1,0 +1,61 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 0,
+            "y": 71
+          },
+          "nodeIndex": "CalendarTb",
+          "nodeLineageTag": "1500cf9d-b907-4c2c-b5f9-ed95bc99d3da",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 319,
+            "y": 3
+          },
+          "nodeIndex": "Orders",
+          "nodeLineageTag": "be17ae13-14c6-4158-bb20-5ae8fc8befa0",
+          "size": {
+            "height": 392,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 646,
+            "y": 232
+          },
+          "nodeIndex": "User_Access",
+          "nodeLineageTag": "d590fbc8-b94e-4d10-a7dd-a161c5900fee",
+          "size": {
+            "height": 222,
+            "width": 266
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

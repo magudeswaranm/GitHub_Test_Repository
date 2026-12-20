@@ -1,0 +1,95 @@
+table CalendarTb
+	lineageTag: 1500cf9d-b907-4c2c-b5f9-ed95bc99d3da
+
+	column Date
+		formatString: Short Date
+		lineageTag: 202ec550-3321-4755-a3f0-2dfb8c0d3a1e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 507dbc1d-6232-43e8-b779-7220135d0aea
+			defaultHierarchy: LocalDateTable_0b9fb51d-53dc-417b-bdb2-44a3b8acc6ab.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		formatString: 0
+		lineageTag: f66a98ac-43aa-4cea-b701-a8e383a27ba6
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Name'
+		lineageTag: b010ee2c-cfc8-4a44-9b3f-eb1cc6307777
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Name]
+		sortByColumn: 'Month Number'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Sort'
+		formatString: 0
+		lineageTag: 360573fa-34f6-42d7-9f07-39ac4db3e55b
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Number'
+		formatString: 0
+		lineageTag: 6f2aa862-099f-43cc-96b9-dd5f87cc5c04
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Month Number]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CalendarTb = calculated
+		mode: import
+		source = ```
+				
+				
+				VAR BaseCalendar =
+				    CALENDAR(
+				        FIRSTDATE(Orders[Order Date]),
+				        LASTDATE(Orders[Order Date])
+				    )
+				RETURN
+				ADDCOLUMNS(
+				    BaseCalendar,
+				    "Year", YEAR([Date]),
+				    "Month Number", MONTH([Date]),
+				    "Month Name", FORMAT([Date], "MMMM"),
+				    "Month Sort", MONTH([Date]) + YEAR([Date]) * 100
+				)
+				
+				/*
+				VAR BaseCalendar = 
+				    CALENDAR(FIRSTDATE(Orders[Order Date]),LASTDATE(Orders[Order Date]))
+				RETURN
+				ADDCOLUMNS(
+				    BaseCalendar,
+				    "Year", YEAR([Date]),
+				    "Quarter", QUARTER([Date]),
+				    "Month", MONTH([Date]),
+				    "Week Number", WEEKNUM([Date]),
+				    "Week Day", WEEKDAY([Date]),
+				    "Day", DAY([Date]),
+				    "Month Name", FORMAT([Date], "MMMM"),
+				    "Month Sort", FORMAT([Date], "YYYY MM"),
+				    "Quarter Number", "Q" & QUARTER([Date]),
+				    "Year Month", FORMAT([Date], "YYYY MMMM"),
+				    "Year Month Sort", YEAR([Date]) * 100 + MONTH([Date]), -- Sortable Year-Month column
+				    "Weekend?", [Date] = 0 + WEEKDAY([Date])
+				) */
+				```
+
+	annotation PBI_Id = 9292b9a9cbe44f538b35d7d276b5e964
+
